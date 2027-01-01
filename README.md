@@ -1,26 +1,22 @@
 # ZYNTRA
 
-**ZYNTRA Patcher** is an independently branded community modification of MargyT. It is not the original MargyT project.
+**ZYNTRA** is a standalone Android workspace prototype. The current app foundation is an offline-first Java Android application with a dark dashboard and isolated placeholder modules.
 
 ## Android APK
 
-The Android companion app is a Kotlin + Jetpack Compose Gradle project. See [BUILD_ANDROID.md](BUILD_ANDROID.md) for build instructions and AIDE compatibility notes.
+The standalone Android project is in `android-app/`. It does not inject into, patch, or modify third-party applications. See [BUILD_ANDROID.md](BUILD_ANDROID.md) for the build process.
 
-A GitHub Actions workflow is prepared at `.github/workflows/android-apk.yml`. It can build a debug APK after the complete source tree is imported into this repository. The repository currently contains bootstrap documentation only, so the workflow cannot produce an APK until that import is complete.
+GitHub Actions workflow: [Build ZYNTRA Android APK](.github/workflows/android-apk.yml). A successful run publishes the debug APK as the `ZYNTRA-Android-debug` artifact.
 
-## Project structure
+## Current status
 
-- `patcher/` — Android companion application and patcher core.
-- `margyt/`, `inject/`, `native/` — upstream-derived implementation components.
-- `server/` — server-side project components.
-- `tests/` — regression tests and fixtures.
-- `third_party/` — bundled third-party components and notices.
+- Android application scaffold: committed.
+- Java 17 / Android SDK 35 build workflow: committed.
+- APK: not yet verified; the first GitHub Actions run must complete successfully.
+- UI modules are initial placeholders and will be implemented incrementally.
 
-## Attribution and licence
+## Legacy source and attribution
 
-This is a modified fork of MargyT. It retains the original author/support attribution and links required by the upstream additional terms. The project is distributed under GPL-3.0-or-later with the additional terms supplied in `ADDITIONAL-TERMS.md`. See [BRANDING.md](BRANDING.md) and [IMPORT_STATUS.md](IMPORT_STATUS.md).
-
-Upstream project: https://git.narez.xyz/narezany/MargyT  
-Upstream community channel: https://t.me/margymods
+The earlier MargyT-derived source is not part of this standalone Android app's build. Any future distribution or reuse of that legacy source must preserve its GPL-3.0-or-later licence and the additional attribution terms in the original project.
 
 ZYNTRA is not affiliated with or endorsed by TikTok or ByteDance.
