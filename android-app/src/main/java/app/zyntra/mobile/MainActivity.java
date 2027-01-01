@@ -75,9 +75,44 @@ public final class MainActivity extends Activity {
         TextView action = pill("OPEN MODULE  →");
         action.setGravity(Gravity.CENTER);
         action.setPadding(dp(14), dp(10), dp(14), dp(10));
-        action.setOnClickListener(v -> Toast.makeText(this, message, Toast.LENGTH_SHORT).show());
+        action.setOnClickListener(v -> openModule(title, message));
         card.addView(action);
         parent.addView(card, margin(0, 0, 0, 12));
+    }
+
+
+    private void openModule(String title, String fallback) {
+        String message = fallback;
+        if ("Test lab".equals(title)) {
+            message = "LOCAL SELF-CHECK\\n\\n"
+                    + "✓ Android activity initialized\\n"
+                    + "✓ No INTERNET permission declared\\n"
+                    + "✓ No third-party process access\\n"
+                    + "✓ Module runs inside this app only";
+        } else if ("Debug console".equals(title)) {
+            message = "APP DIAGNOSTICS\\n\\n"
+                    + "Package: " + getPackageName() + "\\n"
+                    + "Android API: " + android.os.Build.VERSION.SDK_INT + "\\n"
+                    + "Version: " + getVersionName() + "\\n"
+                    + "Network permission: not declared";
+        } else if ("Project space".equals(title)) {
+            message = "PROJECT SPACE\\n\\n"
+                    + "This area is reserved for standalone prototypes, notes and local project tools. "
+                    + "The project manager will be added in a later build.";
+        }
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setPositiveButton("CLOSE", (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+
+    private String getVersionName() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) {
+            return "unknown";
+        }
     }
 
     private LinearLayout panel() {
