@@ -3,6 +3,7 @@
     <application
         android:allowBackup="false"
         android:label="ZYNTRA"
+        android:icon="@drawable/ic_zyntra"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false">
         <activity
