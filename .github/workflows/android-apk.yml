@@ -1,10 +1,12 @@
-name: Build ZYNTRA Patcher APK
+name: Build ZYNTRA Android APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - "patcher/**"
+      - "android-app/**"
+      - "build.gradle"
+      - "settings.gradle"
       - ".github/workflows/android-apk.yml"
 
 permissions:
@@ -35,13 +37,19 @@ jobs:
           gradle-version: "8.11.1"
 
       - name: Build debug APK
-        working-directory: patcher
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon :android-app:assembleDebug
+
+      - name: Locate and verify APK
+        run: |
+          APK=$(find android-app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)
+          test -n "$APK"
+          test -s "$APK"
+          echo "APK_PATH=$APK" >> "$GITHUB_ENV"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ZYNTRA-Patcher-debug
-          path: patcher/app/build/outputs/apk/debug/app-debug.apk
+          name: ZYNTRA-Android-debug
+          path: ${{ env.APK_PATH }}
           if-no-files-found: error
           retention-days: 30
