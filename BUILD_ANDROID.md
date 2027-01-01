@@ -1,36 +1,27 @@
-# Building ZYNTRA Patcher for Android
+# Building the ZYNTRA Android app
 
-## APK build
+The repository now contains a standalone Java Android application in `android-app/`. It is separate from the MargyT-derived patcher source and does not modify or inject into third-party apps.
 
-The Android companion app is a Kotlin + Jetpack Compose Gradle project. The supported build uses JDK 17, Gradle 8.11.1, Android Gradle Plugin 8.6.1, and Android SDK 35.
+## GitHub Actions
 
-### Build on GitHub
+1. Open the repository's Actions tab.
+2. Select **Build ZYNTRA Android APK**.
+3. Choose **Run workflow** (or push a change under `android-app/`).
+4. When the run succeeds, download the `ZYNTRA-Android-debug` artifact.
+5. Extract the ZIP to get the debug APK.
 
-1. Open the repository's **Actions** tab.
-2. Select **Build ZYNTRA Patcher APK**.
-3. Press **Run workflow**.
-4. Wait for the workflow to finish successfully.
-5. Open the completed run and download the **ZYNTRA-Patcher-debug** artifact.
-6. Extract the ZIP; it contains `app-debug.apk`.
+The debug APK is signed with the standard Android debug key and is intended for testing. It is not a Play Store release. A production release needs a separately managed signing key; never commit that key or its password.
 
-The debug APK is signed with the standard debug key and is intended for testing. It is not a production release and cannot update an installation signed with a different key.
+## Local build
 
-## AIDE compatibility
-
-The current project uses Kotlin, Jetpack Compose, Android Gradle Plugin 8.6.1, and a two-module Gradle build. It is **not a conventional Java/XML AIDE project**. Do not import it into an older AIDE version and assume it will compile. Build it with the Gradle toolchain above, or migrate the UI and build configuration as a separate engineering task.
-
-## Build locally
-
-From the `patcher` directory:
+Requirements: JDK 17, Android SDK 35, Gradle 8.11.1.
 
 ```sh
-gradle --no-daemon :app:assembleDebug
+gradle --no-daemon :android-app:assembleDebug
 ```
 
-Output:
+The APK is generated under `android-app/build/outputs/apk/debug/`.
 
-```
-app/build/outputs/apk/debug/app-debug.apk
-```
+## AIDE
 
-No signing secrets are required for the debug build. Do not commit keystores or signing passwords.
+This is a standard Java Android project with a programmatic UI and no Kotlin or Compose dependency. AIDE compatibility still depends on the installed AIDE/Gradle plugin version; verify on the target phone before relying on it.
