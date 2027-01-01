@@ -1,36 +1,26 @@
 # ZYNTRA
 
-**Android patcher and community fork based on MargyT 3.1.**
+**ZYNTRA Patcher** is an independently branded community modification of MargyT. It is not the original MargyT project.
 
-> This is a modified fork, not the original MargyT project and not a clean-room rewrite.
+## Android APK
 
-## Repository state
+The Android companion app is a Kotlin + Jetpack Compose Gradle project. See [BUILD_ANDROID.md](BUILD_ANDROID.md) for build instructions and AIDE compatibility notes.
 
-This GitHub repository is currently a bootstrap repository. The supplied source archive has been inspected, but the full source tree has **not yet been imported here**. Do not treat this repository as buildable or use it to distribute an APK yet.
+A GitHub Actions workflow is prepared at `.github/workflows/android-apk.yml`. It can build a debug APK after the complete source tree is imported into this repository. The repository currently contains bootstrap documentation only, so the workflow cannot produce an APK until that import is complete.
 
-The source contains a Python APK patcher, an Android patcher app built with Kotlin/Jetpack Compose, Java runtime additions, native hooks, a server, and regression tests.
+## Project structure
 
-## Branding and upstream separation
+- `patcher/` — Android companion application and patcher core.
+- `margyt/`, `inject/`, `native/` — upstream-derived implementation components.
+- `server/` — server-side project components.
+- `tests/` — regression tests and fixtures.
+- `third_party/` — bundled third-party components and notices.
 
-The ZYNTRA name and visual identity are new. Internal upstream package names and implementation identifiers are being retained until a separate, tested migration is possible.
+## Attribution and licence
 
-The existing source still references upstream catalogue, updater, store, and API endpoints. Those services must be separated and verified before ZYNTRA can be considered independently operated.
+This is a modified fork of MargyT. It retains the original author/support attribution and links required by the upstream additional terms. The project is distributed under GPL-3.0-or-later with the additional terms supplied in `ADDITIONAL-TERMS.md`. See [BRANDING.md](BRANDING.md) and [IMPORT_STATUS.md](IMPORT_STATUS.md).
 
-## Licensing
-
-The supplied MargyT source is licensed under **GPL-3.0-or-later with additional terms under GPL section 7**. Those terms require the original author/support notice to remain accessible from the mod's settings, at its original position and prominence, with its links intact. A modified build must clearly say it is modified and does not come from the original MargyT author.
-
-ZYNTRA branding may be added beside the upstream notice; it must not replace, hide, reduce, or relocate it. A derivative distribution must remain under the same GPL terms and carry the additional terms.
-
-Upstream source: https://git.narez.xyz/narezany/MargyT  
-Upstream project channel: https://t.me/margymods
-
-## Current verification
-
-- Python source compilation: passed.
-- Focused Python suite: 95 passed, 6 failed in the supplied snapshot.
-- Full test suite: did not complete within the available run window.
-- Android build: not run; Gradle and Android SDK were not available in the build environment.
-- No APK is included. The patching script expects a compatible APK supplied locally by the builder.
+Upstream project: https://git.narez.xyz/narezany/MargyT  
+Upstream community channel: https://t.me/margymods
 
 ZYNTRA is not affiliated with or endorsed by TikTok or ByteDance.
